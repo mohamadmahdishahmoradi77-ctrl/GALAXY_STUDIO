@@ -99,7 +99,7 @@ export async function streamPrivateDownload(rawUrl, req, res, redirects = 0) {
     const upstream = https.request({
       protocol: 'https:', hostname: url.hostname.replace(/^\[|\]$/g, ''), port: 443,
       path: `${url.pathname}${url.search}`, method: 'GET', servername: net.isIP(url.hostname.replace(/^\[|\]$/g, '')) ? undefined : url.hostname,
-      lookup, headers: { 'User-Agent': 'GAME-TROLL-Private-Download/1.0', 'Accept': 'application/octet-stream,*/*', ...(typeof req.headers.range === 'string' && /^bytes=\d*-\d*(,\d*-\d*)*$/.test(req.headers.range) ? { Range: req.headers.range } : {}) },
+      lookup, headers: { 'User-Agent': 'NOVA-GAME-Private-Download/1.0', 'Accept': 'application/octet-stream,*/*', ...(typeof req.headers.range === 'string' && /^bytes=\d*-\d*(,\d*-\d*)*$/.test(req.headers.range) ? { Range: req.headers.range } : {}) },
     }, response => {
       const code = Number(response.statusCode || 0);
       if ([301,302,303,307,308].includes(code)) {
