@@ -1,4 +1,4 @@
-# GALAXY STUDIO — Delivery verification flow
+# NOVA GAME — Delivery verification flow
 
 After a pack is paid, the user presses **دریافت پک**. The server creates a unique code like `GT-AB12CD34` and stores it on the order.
 
