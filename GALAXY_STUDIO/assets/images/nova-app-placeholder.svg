@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Temporary NOVA app icon placeholder</title>
+  <desc id="desc">Neutral temporary game controller symbol. Replace with the owner-supplied NOVA brand icon.</desc>
+  <rect width="512" height="512" rx="112" fill="#111827"/>
+  <g fill="none" stroke="#f8fafc" stroke-width="26" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M170 204h172c48 0 82 40 91 91l13 73c6 35-35 55-60 30l-53-52H179l-53 52c-25 25-66 5-60-30l13-73c9-51 43-91 91-91z"/>
+    <path d="M164 272v66M131 305h66"/>
+    <circle cx="347" cy="286" r="13" fill="#f8fafc" stroke="none"/>
+    <circle cx="385" cy="326" r="13" fill="#f8fafc" stroke="none"/>
+  </g>
+</svg>
