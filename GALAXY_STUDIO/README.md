@@ -1,6 +1,6 @@
-# GALAXY STUDIO
+# NOVA STUDIO — NOVA GAME Platform
 
-پلتفرم GALAXY STUDIO برای اجرای Production روی **Node.js + cPanel + LiteSpeed + MySQL** آماده شده است.
+پلتفرم NOVA GAME برای اجرای Production روی **Node.js + cPanel + LiteSpeed + MySQL** آماده شده است.
 
 ## وضعیت Production
 - Node.js 20+
