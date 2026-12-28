@@ -27,6 +27,7 @@ test('the active gaming homepage uses NOVA GAME and contains no superseded brand
     assert.match(html, /NOVA GAME/, `Missing NOVA GAME identity in ${path}`);
     assert.doesNotMatch(html, /GALAXY\s+STUDIO|STELLAR\s+GAME|STAR\s+CLUB|TROLL\s+STODIO/i, `Superseded brand identity remains in ${path}`);
     assert.doesNotMatch(html, /<svg[^>]*(?:logo|brand)|aria-label=["'][^"']*logo/i, `An embedded legacy logo may remain in ${path}`);
+    assert.doesNotMatch(html, /gt-logo-symbol/i, `Unused legacy logo CSS remains in ${path}`);
   }
 });
 
