@@ -1,4 +1,4 @@
-# GALAXY STUDIO — Production on cPanel + Node.js + LiteSpeed + MySQL
+# NOVA GAME — Production on cPanel + Node.js + LiteSpeed + MySQL
 
 این بسته مخصوص هاست Node.js زنیت با **cPanel + LiteSpeed + MySQL** آماده شده است. Render برای اجرای Production این نسخه لازم نیست.
 
@@ -20,7 +20,7 @@
 3. User را به دیتابیس با **ALL PRIVILEGES** متصل کنید.
 4. نام واقعی دیتابیس و کاربر cPanel معمولاً با پیشوند حساب ساخته می‌شود؛ همان نام واقعی را در Environment Variables وارد کنید.
 
-این پلن یک دیتابیس دارد و برای GALAXY STUDIO کافی است.
+این پلن یک دیتابیس دارد و برای NOVA GAME کافی است.
 
 ## 3) ساخت Node.js Application
 
@@ -28,7 +28,7 @@
 
 - Node.js version: `20` یا بالاتر
 - Application mode: `Production`
-- Application root: پوشه پروژه، مثلاً `GALAXY STUDIO`
+- Application root: پوشه پروژه، مثلاً `NOVA GAME`
 - Application URL: دامنه اصلی سایت
 - Startup file: `server.js`
 
@@ -61,8 +61,8 @@ TRUST_PROXY=1
 DB_POOL_SIZE=5
 BACKUP_MIN_FREE_BYTES=134217728
 # Optional persistent paths outside the application/public web root
-UPLOAD_DIR=/home/ACCOUNT/gametroll-data/uploads
-BACKUP_DIR=/home/ACCOUNT/gametroll-data/backups
+UPLOAD_DIR=/home/ACCOUNT/gametroll-data/uploads # legacy persistent path; keep existing data
+BACKUP_DIR=/home/ACCOUNT/gametroll-data/backups # legacy persistent path; keep existing data
 ```
 
 برای SMTP در صورت نیاز:
