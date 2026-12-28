@@ -29,3 +29,13 @@ test('the active gaming homepage uses NOVA GAME and contains no superseded brand
     assert.doesNotMatch(html, /<svg[^>]*(?:logo|brand)|aria-label=["'][^"']*logo/i, `An embedded legacy logo may remain in ${path}`);
   }
 });
+
+test('account center uses NOVA GAME while the parent-company wordmark is text-only', () => {
+  const accountPath = join(root, 'account.html');
+  assert.ok(existsSync(accountPath), 'The account center must remain packaged');
+  const html = readFileSync(accountPath, 'utf8');
+  assert.match(html, /NOVA GAME/);
+  assert.match(html, /NOVA STUDIO/);
+  assert.doesNotMatch(html, /GALAXY\s+STUDIO|STELLAR\s+GAME|STAR\s+CLUB|TROLL\s+STODIO/i);
+  assert.doesNotMatch(html, /<svg[^>]*(?:logo|brand)|aria-label=["'][^"']*logo/i);
+});
