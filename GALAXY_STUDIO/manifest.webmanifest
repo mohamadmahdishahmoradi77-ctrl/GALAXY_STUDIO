@@ -8,7 +8,6 @@
   "background_color":"#020810",
   "theme_color":"#020a14",
   "icons":[
-    {"src":"/assets/images/nova-app-placeholder.svg","sizes":"any","type":"image/svg+xml","purpose":"any"},
     {"src":"/assets/images/nova-app-placeholder.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}
   ]
 }
