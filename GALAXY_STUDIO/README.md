@@ -1,5 +1,7 @@
 # NOVA STUDIO — NOVA GAME Platform
 
+**Brand structure:** NOVA STUDIO (parent company) · NOVA GAME (current gaming platform) · NOVA MOVIE (video division) · NOVA CLUB (membership club).
+
 پلتفرم NOVA GAME برای اجرای Production روی **Node.js + cPanel + LiteSpeed + MySQL** آماده شده است.
 
 ## وضعیت Production
