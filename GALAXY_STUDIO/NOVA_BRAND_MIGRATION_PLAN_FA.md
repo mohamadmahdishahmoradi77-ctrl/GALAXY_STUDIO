@@ -219,6 +219,15 @@
 - GitHub Actions پس از اصلاح تست‌ها روی Node.js 22 و 24 موفق شد؛ در گزارش اجرا ۳۳۴ تست Pass، صفر Fail و ۲۳ Skip ثبت شد. سه ممیزی آفلاین، ایمنی Migration و سازگاری Schema نیز موفق شدند.
 - شناسه‌های ذخیره‌سازی قدیمی مانند `game-troll.sqlite`، `game_troll`، markerهای `__gametroll_restore_commit__` و قالب Backup `game-troll-combined-backup` عمداً دست‌نخورده باقی ماندند تا restore و سازگاری داده‌های موجود آسیب نبیند. fallback ایمیل `admin@gametroll.local` نیز تا بررسی حساب مالک و محیط واقعی تغییر نکرد.
 
+## 9.2) نکات نهایی ممیزی و محدودیت‌های انتشار
+
+- آیکون موقت PWA در مسیر `GALAXY_STUDIO/assets/images/nova-app-placeholder.svg` قرار دارد؛ سرور با `express.static(ROOT/assets)` مسیر `/assets/` را سرو می‌کند. manifest فقط یک ورودی SVG معتبر دارد و Service Worker همان فایل را برای اعلان‌ها به‌کار می‌برد.
+- مونگرام قدیمی `GT` از artwork تزئینی صفحه حساب حذف و مقدار اولیه آواتار مهمان از `TS` به `NG` تغییر داده شد.
+- عنوان مرورگر صفحه اصلی از عنوان مرحله توسعه به `NOVA GAME — Play. Discover. Explore.` تغییر یافت.
+- در درخت فعلی فقط `index.html` و `account.html` به‌عنوان فایل HTML مستقل وجود دارند. `server.js` هنوز برای مسیرهای `/admin.html` و `/owner.html` به فایل‌هایی ارجاع می‌دهد که در درخت فعلی وجود ندارند؛ این مورد از قبل در پروژه بوده و در مهاجرت برند دست‌کاری نشده است. پیش از انتشار باید تصمیم معماری مستقل برای routeهای Admin/Owner گرفته و آزمون شود.
+- نام مخزن GitHub و پوشه اجرایی داخلی هنوز `GALAXY_STUDIO` هستند. این دو مسیر فنی عمداً در این تغییر rename نشدند تا remoteها، workflowها، مسیرهای cPanel و اسناد نصب ناگهان از کار نیفتند. تغییر slug مخزن و نام پوشه باید به‌عنوان کار زیرساختی جداگانه با به‌روزرسانی لینک‌ها و مسیرهای استقرار انجام شود.
+- fallback ایمیل `admin@gametroll.local`، دیتابیس پیش‌فرض `game_troll`، فایل SQLite `game-troll.sqlite`، مسیرهای persistent storage `gametroll-data` و marker/backup formatهای قدیمی شناسه‌های سازگاری‌اند؛ تغییر آن‌ها بدون برنامه مهاجرت داده و تنظیمات محیطی انجام نشده است.
+
 ## 9) وضعیت فعلی و کارهای باز
 
 - [x] مخزن و شاخه پیش‌فرض شناسایی شد.
