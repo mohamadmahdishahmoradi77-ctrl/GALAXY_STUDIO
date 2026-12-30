@@ -8,13 +8,13 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const ownerPath = join(root, 'owner.html');
 const owner = existsSync(ownerPath) ? readFileSync(ownerPath, 'utf8') : null;
 
-test('owner console uses the selected GALAXY STUDIO Owner display label while retaining real session identity', { skip: !owner }, () => {
-  assert.match(owner, /<title>GALAXY STUDIO Owner · Owner Console<\/title>/);
-  assert.match(owner, /GALAXY STUDIO OWNER · OWNER CONTROL CENTER/);
-  assert.match(owner, /GALAXY STUDIO Owner · Signed in as '\+\(user\.username\|\|user\.email\|\|'Owner'\)/);
+test('owner console uses the NOVA STUDIO Owner display label while retaining real session identity', { skip: !owner }, () => {
+  assert.match(owner, /<title>NOVA STUDIO Owner · Owner Console<\/title>/);
+  assert.match(owner, /NOVA STUDIO OWNER · OWNER CONTROL CENTER/);
+  assert.match(owner, /NOVA STUDIO Owner · Signed in as '\+\(user\.username\|\|user\.email\|\|'Owner'\)/);
 });
 
-test('all packaged index pages use GALAXY STUDIO as a brand descriptor, not a legal-company claim', () => {
+test('the active gaming homepage uses NOVA GAME and contains no superseded brand names or embedded legacy logo', () => {
   const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const path = join(dir, entry.name);
     return entry.isDirectory() ? walk(path) : entry.name === 'index.html' ? [path] : [];
@@ -24,9 +24,19 @@ test('all packaged index pages use GALAXY STUDIO as a brand descriptor, not a le
   assert.ok(pages[0].endsWith('index.html'), 'The remaining index page must be the active root index.html');
   for (const path of pages) {
     const html = readFileSync(path, 'utf8');
-    assert.match(html, /GALAXY STUDIO/ , `Missing GALAXY STUDIO brand identity in ${path}`);
-    assert.doesNotMatch(html, /STELLAR\s+GAME/i, `Legacy brand identity remains in ${path}`);
+    assert.match(html, /NOVA GAME/, `Missing NOVA GAME identity in ${path}`);
+    assert.doesNotMatch(html, /GALAXY\s+STUDIO|STELLAR\s+GAME|STAR\s+CLUB|TROLL\s+STODIO/i, `Superseded brand identity remains in ${path}`);
+    assert.doesNotMatch(html, /<svg[^>]*(?:logo|brand)|aria-label=["'][^"']*logo/i, `An embedded legacy logo may remain in ${path}`);
+    assert.doesNotMatch(html, /gt-logo-symbol/i, `Unused legacy logo CSS remains in ${path}`);
   }
 });
 
-const mainHtml = readFileSync(join(root, 'index.html'), 'utf8');
+test('account center uses NOVA GAME while the parent-company wordmark is text-only', () => {
+  const accountPath = join(root, 'account.html');
+  assert.ok(existsSync(accountPath), 'The account center must remain packaged');
+  const html = readFileSync(accountPath, 'utf8');
+  assert.match(html, /NOVA GAME/);
+  assert.match(html, /NOVA STUDIO/);
+  assert.doesNotMatch(html, /GALAXY\s+STUDIO|STELLAR\s+GAME|STAR\s+CLUB|TROLL\s+STODIO/i);
+  assert.doesNotMatch(html, /<svg[^>]*(?:logo|brand)|aria-label=["'][^"']*logo/i);
+});

@@ -1,3 +1,5 @@
+> **یادداشت وضعیت برند (دسامبر ۲۰۲۶):** این فایل یادداشت تاریخی UI/UX مربوط به نسخه‌های قبلی GALAXY است. اشاره‌های آن به لوگو و wordmark قدیمی دیگر دستور اجرای فعلی نیستند. لوگوهای قبلی حذف شده‌اند؛ تا دریافت دارایی‌های رسمی، از لوگوی تصویری NOVA استفاده نشود و فقط wordmark متنی موقت مجاز است.
+
 # GALAXY STUDIO UI/UX V7 — Motion System
 
 This release is a visual-only enhancement layer on top of the V5 production build.

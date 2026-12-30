@@ -1,3 +1,5 @@
+> **یادداشت تاریخی:** این گزارش مربوط به نام‌گذاری/نسخه قبلی پروژه است و برای وضعیت فعلی برند مرجع نیست. ساختار نهایی NOVA و وضعیت اجرایی جدید در `NOVA_BRAND_MIGRATION_PLAN_FA.md` و `docs/BRAND_ARCHITECTURE_FA.md` ثبت شده است.
+
 # گزارش مهاجرت نام برندها — GALAXY STUDIO
 
 **شاخه‌ها:** `dev/galaxy-studio` و `main`  

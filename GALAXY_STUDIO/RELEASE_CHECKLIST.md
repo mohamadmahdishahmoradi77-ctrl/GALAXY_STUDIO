@@ -1,4 +1,4 @@
-# GALAXY STUDIO — Zenit Release Checklist
+# NOVA GAME — Zenit Release Checklist
 
 ## Before upload
 - Create the MySQL database and user in cPanel.

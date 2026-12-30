@@ -1,15 +1,14 @@
-name: GALAXY STUDIO - Continuous Integration
+name: NOVA STUDIO - Continuous Integration
 
 on:
   push:
     branches:
       - main
-      - dev/galaxy-studio
+      - nova-brand-migration-plan
       - "feature/**"
       - "fix/**"
   pull_request:
     branches:
-      - dev/galaxy-studio
       - main
   workflow_dispatch:
 
@@ -17,7 +16,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: galaxy-studio-ci-${{ github.workflow }}-${{ github.ref }}
+  group: nova-studio-ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:

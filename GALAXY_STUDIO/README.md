@@ -1,6 +1,8 @@
-# GALAXY STUDIO
+# NOVA STUDIO — NOVA GAME Platform
 
-پلتفرم GALAXY STUDIO برای اجرای Production روی **Node.js + cPanel + LiteSpeed + MySQL** آماده شده است.
+**Brand structure:** NOVA STUDIO (parent company) · NOVA GAME (current gaming platform) · NOVA MOVIE (video division) · NOVA CLUB (membership club).
+
+پلتفرم NOVA GAME برای اجرای Production روی **Node.js + cPanel + LiteSpeed + MySQL** آماده شده است.
 
 ## وضعیت Production
 - Node.js 20+
@@ -64,7 +66,7 @@ npm run verify:cpanel
 Set `OWNER_USER`, `OWNER_EMAIL`, and `OWNER_PASSWORD` in the cPanel Node.js environment for a fresh deployment. If `OWNER_USER` matches the existing initial admin username, that account is promoted to owner at startup. Keep these secrets out of Git. See `OWNER_SECURITY_RECOVERY_FA.md` for account recovery and backup limitations.
 
 ### Production data lifecycle
-Account deletion is designed to remove personal activity and anonymize historical order/audit references where retention is required. Deleting games/packs also cleans their dependent user-generated records. SEO endpoints are generated from `APP_URL`, and PWA icons are shipped as exact-size PNG assets.
+Account deletion is designed to remove personal activity and anonymize historical order/audit references where retention is required. Deleting games/packs also cleans their dependent user-generated records. SEO endpoints are generated from `APP_URL`, and The PWA manifest currently uses a neutral temporary SVG icon at `/assets/images/nova-app-placeholder.svg`; replace it with owner-supplied NOVA brand assets before release.
 
 ## Rubika Bot (optional)
 
